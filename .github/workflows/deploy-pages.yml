@@ -123,11 +123,12 @@ jobs:
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>161.324 Data Mining - Lectures | Dr Nicholas Knowlton</title>
-            <meta name="description" content="Lecture materials for 161.324 Data Mining at Massey University, taught by Dr Nicholas Knowlton.">
-            <meta name="author" content="Dr Nicholas Knowlton">
+            <title>161.324 Data Mining - Lectures | Massey University</title>
+            <meta name="description" content="Lecture materials for 161.324 Data Mining at Massey University.">
+            <meta name="author" content="Nicholas Knowlton">
+            <meta name="author" content="Jonathan Marshall">
+            <meta name="author" content="Jonathan Godfrey">
             <link rel="canonical" href="https://knowlton.co.nz/161324/lectures/">
-            <link rel="author" href="https://knowlton.co.nz/">
             <style>
               body { font-family: system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1.5rem; color: #222; }
               h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
@@ -142,6 +143,7 @@ jobs:
           <body>
             <h1>161.324 Data Mining</h1>
             <p class="subtitle">Lecture slides</p>
+            <p>Teaching materials by <a href="/">Nicholas Knowlton</a>, <a href="https://www.massey.ac.nz/search/?q=Jonathan+Marshall">Jonathan Marshall</a> and <a href="https://www.massey.ac.nz/search/?q=Jonathan+Godfrey">Jonathan Godfrey</a>.<br>Interactive widgets by <a href="/">Nicholas Knowlton</a>.</p>
             <ul>
               <li><a href="lecture10.html">Lecture 10</a><span class="sub">Cluster Analysis</span></li>
               <li><a href="lecture11.html">Lecture 11</a><span class="sub">Association Rule Mining</span></li>
@@ -157,11 +159,12 @@ jobs:
             <head>
               <meta charset="utf-8">
               <meta name="viewport" content="width=device-width, initial-scale=1">
-              <title>161.324 Data Mining | Dr Nicholas Knowlton</title>
-              <meta name="description" content="Notes, lectures, labs and data for 161.324 Data Mining at Massey University, taught by Dr Nicholas Knowlton.">
-              <meta name="author" content="Dr Nicholas Knowlton">
+              <title>161.324 Data Mining | Massey University</title>
+              <meta name="description" content="Notes, lectures, labs and data for 161.324 Data Mining at Massey University.">
+              <meta name="author" content="Nicholas Knowlton">
+              <meta name="author" content="Jonathan Marshall">
+              <meta name="author" content="Jonathan Godfrey">
               <link rel="canonical" href="https://knowlton.co.nz/161324/">
-              <link rel="author" href="https://knowlton.co.nz/">
               <style>
                 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
                 :root { color-scheme:dark; --paper:#eae6de; --gold:#e9c46a; --muted:#bcbdb7; --rule:#454b53; --coral:#f2707a; --serif:"Instrument Serif",Georgia,serif; }
@@ -226,7 +229,7 @@ jobs:
                 </section>
               </main>
               <footer>
-                <span>Course materials by <a href="/" rel="author">Dr Nicholas Knowlton</a></span>
+                <div>Teaching materials by <a href="/">Nicholas Knowlton</a>, <a href="https://www.massey.ac.nz/search/?q=Jonathan+Marshall">Jonathan Marshall</a> and <a href="https://www.massey.ac.nz/search/?q=Jonathan+Godfrey">Jonathan Godfrey</a>.<br>Interactive widgets by <a href="/">Nicholas Knowlton</a>.</div>
                 <a href="/teaching/">All courses →</a>
               </footer>
             </body>
