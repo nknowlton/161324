@@ -233,6 +233,56 @@ jobs:
           </html>
           EOF
 
+      - name: Index lab handouts and datasets
+        run: |
+          python3 - <<'PY'
+          from html import escape
+          from pathlib import Path
+          import re
+          from urllib.parse import quote
+
+          root = Path("_site")
+          home = (root / "index.html").read_text(encoding="utf-8")
+          style = home.split("<style>", 1)[1].split("</style>", 1)[0]
+          for folder, title, hint in [
+              ("labs", "Labs", "Download an R Markdown file and open it in RStudio."),
+              ("data", "Data", "Download a compressed CSV file. In R, read.csv() can open .csv.gz files directly."),
+          ]:
+              links = []
+              for file in sorted((root / folder).iterdir()):
+                  if not file.is_file():
+                      continue
+                  if folder == "labs":
+                      if not re.fullmatch(r"lab[0-9]+\.Rmd", file.name):
+                          continue
+                      label = f"Lab {int(file.stem[3:])} · R Markdown"
+                  else:
+                      if not file.name.endswith(".csv.gz"):
+                          continue
+                      label = escape(file.name)
+                  links.append(f'<a download href="{quote(file.name)}">{label}</a>')
+              if not links:
+                  raise ValueError(f"No downloads in {folder}")
+              page = f"""<!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>{title} | 161.324 Data Mining</title>
+          <style>{style}
+          main {{display:block;max-width:780px}} nav a {{overflow-wrap:anywhere}}
+          nav a::after {{content:"↓"}} nav a::before {{content:"";width:0}} nav a {{grid-template-columns:0 1fr 24px}}
+          </style>
+          </head>
+          <body>
+          <div class="mast"><a href="/">Knowlton Lab</a><a href="../">← Data Mining</a></div>
+          <header><div class="code">161.324 · Data Mining</div><h1>{title}</h1><p class="lead">{hint}</p></header>
+          <main><nav aria-label="{title} downloads">{chr(10).join(links)}</nav></main>
+          <footer><a href="../">← Course materials</a></footer>
+          </body></html>"""
+              (root / folder / "index.html").write_text(page, encoding="utf-8")
+          PY
+
       - name: Generate sitemap
         run: |
           python3 - <<'PY'
